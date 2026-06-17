@@ -1,0 +1,15 @@
+[Unit]
+Description=NP Corporation website (Next.js)
+After=network.target
+
+[Service]
+User=niry
+WorkingDirectory=/home/niry/np/apps/web
+Environment="NODE_ENV=production"
+Environment="PORT=3001"
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -p 3001
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
