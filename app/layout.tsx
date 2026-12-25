@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import { Toaster } from "@/components/ui/sonner";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -18,6 +18,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: `${SITE.name} — ${SITE.tagline}`,
   description: SITE.description,
+  metadataBase: new URL(SITE.url),
+  openGraph: { siteName: SITE.name, images: "/og.png" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -32,8 +35,12 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col">
         <ThemeProvider>
           {children}
-          <Toaster position="bottom-right" />
         </ThemeProvider>
+        <Script
+          src="https://stats.pacqit.com/script.js"
+          data-website-id="ed698a0c-97ca-433d-b550-84980472c155"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

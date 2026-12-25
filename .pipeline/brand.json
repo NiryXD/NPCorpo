@@ -1,0 +1,34 @@
+{
+ "slug": "npcorp",
+ "name": "NP Corporation",
+ "analogy": "a deadpan corporate filing, typed in black and white",
+ "personality": [
+  "neutral",
+  "precise",
+  "deadpan"
+ ],
+ "archetype": "Ruler",
+ "family": null,
+ "colors": {
+  "background": "#FFFFFF",
+  "foreground": "#0A0A0A",
+  "primary": "#171717",
+  "accent": "#F5F5F5",
+  "muted": "#F5F5F5",
+  "border": "#E5E5E5"
+ },
+ "fonts": {
+  "display": "Geist Mono",
+  "body": "Geist"
+ },
+ "radius": "0",
+ "shadow": "none",
+ "motion": "calm",
+ "signature": [
+  "// eyebrow labels",
+  "numbered spec rows",
+  "hairline-bordered product cards"
+ ],
+ "mascot": null,
+ "logo": "app/icon.svg"
+}

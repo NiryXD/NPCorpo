@@ -1,4 +1,4 @@
-// Typed catalog of NP Corporation's in-development products. Consumed by the
+// Typed catalog of NP Corporation's products, live ones first, newest first. Consumed by the
 // Home teaser grid, the Products index, and the dynamic /products/[slug] detail
 // page (mirrors the LEGAL_DOCS pattern in lib/legal-content.ts).
 
@@ -7,8 +7,9 @@ export type Product = {
   name: string;
   tagline: string; // one-liner shown on cards
   sector: string; // category label
-  status: string; // human-readable status
-  tag: string; // uppercase status chip
+  url?: string; // public address; set = live, unset = in development
+  shot?: string; // 1280x800 screenshot under public/
+  repo?: string; // public source, if any
   summary: string; // short paragraph for cards / index
   overview: string[]; // paragraphs for the detail page
   specs: { label: string; value: string }[];
@@ -16,12 +17,50 @@ export type Product = {
 
 export const PRODUCTS: Product[] = [
   {
+    slug: "semester",
+    name: "Semester",
+    tagline: "Your syllabus, already read.",
+    sector: "Education",
+    url: "https://semester.pacqit.com",
+    shot: "/shots/semester.png",
+    summary:
+      "A Chrome side panel that turns a syllabus into deadlines, policy quotes and a grade calculator.",
+    overview: [
+      "Open the PDF once. Semester finds the due dates, quotes the rules with their page numbers, and builds the grade calculator from the weights your professor already wrote down.",
+      "Everything is read on your computer and stays there. It works with Canvas and does not need it.",
+      "It is not in the Chrome Web Store yet. Until it is, the site has a download to add by hand, and a version that runs in any browser.",
+    ],
+    specs: [
+      { label: "Category", value: "Education" },
+      { label: "Platform", value: "Chrome extension + Web" },
+      { label: "Price", value: "Free" },
+    ],
+  },
+  {
+    slug: "bill-splitter",
+    name: "Bill Splitter",
+    tagline: "Split the check. To the cent.",
+    sector: "Utility",
+    url: "https://bill-splitter.pacqit.com",
+    shot: "/shots/bill-splitter.png",
+    summary:
+      "Bill, tip, number of people. Everyone's share, down to the penny.",
+    overview: [
+      "Enter the bill, pick a tip, say how many of you there are. Bill Splitter returns what each person owes.",
+      "When the pennies don't divide evenly, it says how many of you pay the extra one.",
+    ],
+    specs: [
+      { label: "Category", value: "Utility" },
+      { label: "Platform", value: "Web" },
+      { label: "Price", value: "Free" },
+    ],
+  },
+  {
     slug: "letstouchbase",
     name: "LetsTouchBase",
     tagline: "Professional networking, redirected.",
     sector: "Social",
-    status: "In development",
-    tag: "IN DEVELOPMENT",
+    repo: "https://github.com/NiryXD/letstouchbase",
     summary:
       "A LinkedIn-themed dating app. The endorsements are real, the intentions are not.",
     overview: [
@@ -31,7 +70,6 @@ export const PRODUCTS: Product[] = [
     specs: [
       { label: "Category", value: "Social / Dating" },
       { label: "Platform", value: "Mobile" },
-      { label: "Status", value: "In development" },
     ],
   },
   {
@@ -39,8 +77,7 @@ export const PRODUCTS: Product[] = [
     name: "BenchHoard",
     tagline: "Every bench, mapped.",
     sector: "Maps",
-    status: "In development",
-    tag: "IN DEVELOPMENT",
+    repo: "https://github.com/NiryXD/benchhoard",
     summary:
       "A bench-finding app. Crowd-mapped seating for anyone who just needs to sit down.",
     overview: [
@@ -50,7 +87,6 @@ export const PRODUCTS: Product[] = [
     specs: [
       { label: "Category", value: "Maps / Utility" },
       { label: "Platform", value: "Mobile + Web" },
-      { label: "Status", value: "In development" },
     ],
   },
   {
@@ -58,8 +94,6 @@ export const PRODUCTS: Product[] = [
     name: "SomeEats",
     tagline: "Grubhub for local chefs.",
     sector: "Marketplace",
-    status: "In development",
-    tag: "IN DEVELOPMENT",
     summary:
       "Order from the cook next door. Home kitchens, neighbourhood menus, real plates.",
     overview: [
@@ -69,10 +103,12 @@ export const PRODUCTS: Product[] = [
     specs: [
       { label: "Category", value: "Marketplace / Food" },
       { label: "Platform", value: "Mobile" },
-      { label: "Status", value: "In development" },
     ],
   },
 ];
+
+export const LIVE = PRODUCTS.filter((p) => p.url);
+export const IN_DEVELOPMENT = PRODUCTS.filter((p) => !p.url);
 
 export function getProduct(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);

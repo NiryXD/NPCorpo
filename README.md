@@ -1,7 +1,7 @@
 # NP Corporation — website
 
 Minimalist, black-and-white, mono-brutalist company site for NP Corporation, a
-parent company holding three in-development products. Next.js 16 (App Router,
+parent company for unrelated software products. Live at https://npcorp.pacqit.com. Next.js 16 (App Router,
 React Compiler), Tailwind 4, shadcn/ui.
 
 ## Dev
@@ -33,8 +33,9 @@ npm run build
 
 All copy is centralized — edit data, not markup:
 
-- `lib/site.ts` — company name, tagline, contact email, founded year, spec rows.
-- `lib/products.ts` — the three products (name, tagline, blurb, status, specs).
+- `lib/site.ts` — company name, tagline, contact link, founded year, spec rows.
+- `lib/products.ts` — the products (name, tagline, blurb, live URL, screenshot, specs).
+- `lib/work.ts` — public repos shown under "open work".
 - `lib/legal-content.ts` — `LEGAL_DOCS` (privacy, terms).
 
 Adding a product (slug → page) or legal doc updates the index, the dynamic

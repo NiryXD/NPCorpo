@@ -1,5 +1,7 @@
+import { PRODUCTS } from "@/lib/products";
+
 // Company constants for NP Corporation. Single source of truth for the
-// wordmark, contact address, and the numbered spec rows shown across the site.
+// wordmark, contact link, and the numbered spec rows shown across the site.
 // Edit values here — pages read from this module rather than hard-coding copy.
 
 export const SITE = {
@@ -8,8 +10,9 @@ export const SITE = {
   // Eyebrow/hero line — deliberately neutral, corporate, calm.
   tagline: "We build quiet, durable infrastructure.",
   description:
-    "NP Corporation is a parent company holding three independent software products. One company, one backbone, three unrelated apps.",
-  contactEmail: "hello@npcorporation.com",
+    "NP Corporation is a parent company for software products with nothing in common. One company, one backbone, several unrelated apps.",
+  url: "https://npcorp.pacqit.com",
+  contactUrl: "https://github.com/NiryXD/NPCorpo/issues/new",
   foundedYear: 2026,
 } as const;
 
@@ -34,6 +37,6 @@ export const SPECS: Spec[] = [
   {
     id: "003",
     label: "Footprint",
-    value: "Three products, one shared backbone.",
+    value: `${PRODUCTS.length} products, one shared backbone.`,
   },
 ];

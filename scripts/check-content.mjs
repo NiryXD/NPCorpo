@@ -21,7 +21,6 @@ const EXTS = [".ts", ".tsx"];
 
 // Marketplace tokens that must not appear in NP Corporation source.
 const TOKENS = [
-  "pacqit",
   "renter",
   "booking",
   "listing",

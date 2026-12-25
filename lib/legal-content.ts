@@ -11,19 +11,19 @@ export type LegalDoc = {
 export const LEGAL_DOCS: Record<string, LegalDoc> = {
   privacy: {
     title: "Privacy Policy",
-    updated: "2026-01-01",
+    updated: "2026-12-25",
     sections: [
       {
         heading: "Who we are",
         body: [
-          "NP Corporation operates this website to describe the company and the products it is developing. This policy covers information handled through the site itself.",
+          "NP Corporation operates this website to describe the company and its products. This policy covers information handled through the site itself.",
         ],
       },
       {
         heading: "What we collect",
         body: [
-          "This site is largely static and does not require an account. If you contact us, your message and the email address you send it from reach us through your own mail client — we receive only what you choose to send.",
-          "We do not run advertising trackers. Basic, aggregate traffic information may be collected by our infrastructure provider for security and reliability.",
+          "This site is largely static and does not require an account. If you contact us, you do so by opening an issue on GitHub. Issues are public, and GitHub's own privacy policy applies to them.",
+          "We do not run advertising trackers. We count page views and link clicks with Umami, which we run ourselves and which sets no cookies. Our infrastructure provider may also process basic traffic information for security and reliability.",
         ],
       },
       {
@@ -35,14 +35,14 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
       {
         heading: "Your rights",
         body: [
-          "You may ask us what information we hold about you and request its deletion. Write to hello@npcorporation.com and we will respond within a reasonable period.",
+          "You may ask us what information we hold about you and request its deletion. Use the contact page and we will respond within a reasonable period. Do not put anything private in a public issue.",
         ],
       },
     ],
   },
   terms: {
     title: "Terms of Service",
-    updated: "2026-01-01",
+    updated: "2026-12-25",
     sections: [
       {
         heading: "1. Acceptance",
@@ -53,7 +53,7 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
       {
         heading: "2. The website",
         body: [
-          "This site is provided for general information about NP Corporation and its products. The products described here are in development; details, names, and availability may change without notice.",
+          "This site is provided for general information about NP Corporation and its products. Some products described here are in development; details, names, and availability may change without notice.",
           "Content is provided as-is, without warranties of any kind.",
         ],
       },
@@ -72,7 +72,7 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
       {
         heading: "5. Contact",
         body: [
-          "Questions about these terms can be sent to hello@npcorporation.com.",
+          "Questions about these terms can be raised through the contact page.",
         ],
       },
     ],

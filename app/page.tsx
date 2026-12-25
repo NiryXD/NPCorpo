@@ -1,11 +1,12 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Eyebrow } from "@/components/eyebrow";
 import { ProductCard } from "@/components/product-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { PRODUCTS } from "@/lib/products";
+import { IN_DEVELOPMENT, LIVE } from "@/lib/products";
 import { SITE, SPECS } from "@/lib/site";
+import { WORK } from "@/lib/work";
 
 export default function Home() {
   return (
@@ -38,10 +39,10 @@ export default function Home() {
               style={{ animationDelay: "180ms" }}
             >
               <Link
-                href="/contact"
+                href="/products"
                 className="group bg-foreground text-background inline-flex h-12 items-center gap-2 px-7 font-mono text-sm tracking-wide uppercase transition hover:opacity-90"
               >
-                Get in touch
+                See the products
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
@@ -52,7 +53,7 @@ export default function Home() {
         <section className="border-border/60 border-t">
           <div className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-20">
             <div className="flex items-end justify-between gap-4">
-              <Eyebrow>products</Eyebrow>
+              <Eyebrow>live now</Eyebrow>
               <Link
                 href="/products"
                 className="text-foreground/70 hover:text-foreground inline-flex items-center gap-1.5 font-mono text-xs uppercase"
@@ -61,11 +62,48 @@ export default function Home() {
                 <ArrowRight className="size-3.5" />
               </Link>
             </div>
-            <div className="mt-8 grid gap-px sm:grid-cols-2 lg:grid-cols-3">
-              {PRODUCTS.map((product) => (
+            <div className="mt-8 grid gap-px sm:grid-cols-2">
+              {LIVE.map((product) => (
                 <ProductCard key={product.slug} product={product} />
               ))}
             </div>
+            <div className="mt-14">
+              <Eyebrow>in development</Eyebrow>
+            </div>
+            <div className="mt-8 grid gap-px sm:grid-cols-2 lg:grid-cols-3">
+              {IN_DEVELOPMENT.map((product) => (
+                <ProductCard key={product.slug} product={product} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------ Open work */}
+        <section className="border-border/60 border-t">
+          <div className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-20">
+            <Eyebrow>open work</Eyebrow>
+            <ul className="border-border mt-8 border-t">
+              {WORK.map((work) => (
+                <li key={work.repo} className="border-border border-b">
+                  <a
+                    href={work.repo}
+                    data-umami-event={`work-${work.name}`}
+                    className="group hover:bg-muted/40 grid gap-x-6 gap-y-1 py-5 transition-colors sm:grid-cols-[16rem_1fr_auto]"
+                  >
+                    <span className="font-mono text-sm font-semibold">
+                      {work.name}
+                    </span>
+                    <span className="text-muted-foreground text-sm leading-6">
+                      {work.summary}
+                    </span>
+                    <span className="text-muted-foreground group-hover:text-foreground inline-flex items-center gap-1.5 font-mono text-xs uppercase">
+                      {work.field}
+                      <ArrowUpRight className="size-3.5" aria-hidden />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

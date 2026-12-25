@@ -29,7 +29,7 @@ export default function AboutPage() {
           <p>
             We are not a brand with a personality to perform. We are the quiet
             infrastructure: the legal entity, the shared engineering practice,
-            and the patience to let three unrelated ideas develop on their own
+            and the patience to let unrelated ideas develop on their own
             terms.
           </p>
         </div>
@@ -65,7 +65,7 @@ export default function AboutPage() {
         </section>
 
         <section className="mt-14">
-          <Eyebrow>one company, three products</Eyebrow>
+          <Eyebrow>one company, several products</Eyebrow>
           <div className="border-border mt-6 border-t">
             {PRODUCTS.map((product) => (
               <div
